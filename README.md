@@ -1,40 +1,45 @@
 
 # Personal Budget Planner
 
-## Description
-A Python-based application to manage personal income, expenses, and monthly budgets. It helps users track spending and monitor their remaining balance.
+Description
 
-## Features
-- Add and track income.
-- Record expenses by category.
-- View total income, expenses, and remaining balance.
-- Set a monthly budget.
-- Get warnings when the budget is exceeded.
+A Python-based application that helps users manage their personal finances by tracking income, recording expenses, and monitoring their budget.
+
+Features
+
+- Add and manage income.
+- Add daily expenses with categories.
+- View budget summary.
 - View expense history.
-- Delete recorded expenses.
+- Set monthly budget.
+- Delete expense records.
 - Search expenses by category.
-- Find the highest expense.
-- Calculate category-wise spending.
 
-## Technologies Used
+Technologies Used
+
 - Python 3
+- Visual Studio Code
 
-## Concepts Learned
+Concepts Learned
+
 - Variables and data types
 - Lists and nested lists
-- While loops
+- While loops and for loops
 - Conditional statements
 - User input
-- List methods (`append()` and `pop()`)
-- Built-in functions (`sum()`, `len()`, `max()`)
-- Lambda functions
-- String methods (`lower()`)
+- Exception handling ("try-except")
+- List methods ("append()", "pop()")
+- String methods ("lower()", "strip()")
+- Arithmetic operations
 
-## Future Improvements
-- Add date-wise expense tracking.
-- Generate monthly expense reports.
-- Display spending using graphs.
-- Store data permanently.
+Future Improvements
 
-## Author
+- Add expense updating.
+- Generate monthly reports.
+- Display spending charts.
+- Add savings goals.
+- Store records permanently.
+
+Author
+
 Siddhi Deshmukh
