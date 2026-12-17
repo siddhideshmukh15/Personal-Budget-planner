@@ -16,7 +16,7 @@ Features
 8. Show Highest Expense – Find and display the highest recorded expense.
 9. Category-wise Spending – View total spending for each category.
 10. Update Expense – Modify an existing expense record.
-11. Exit 
+11. Show Lowest Expense – Find and display the lowest recorded expense.
 
 Technologies Used
 
@@ -43,4 +43,4 @@ Future Improvements
 
 Author
 
-**Siddhi Deshmukh**
+Siddhi Deshmukh
