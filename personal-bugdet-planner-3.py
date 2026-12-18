@@ -3,6 +3,7 @@ expenses = []
 budget = 0
 
 while True:
+
     print("\n===== PERSONAL BUDGET PLANNER =====")
     print("1. Add Income")
     print("2. Add Expense")
@@ -13,112 +14,247 @@ while True:
     print("7. Search by Category")
     print("8. Show Highest Expense")
     print("9. Category-wise Spending")
-    print("10. Exit")
+    print("10. Update Expense")
+    print("11.Lowest Expense")
+    print("12. Exit")
 
-    choice = input("Enter your choice: ")
+    choice = input("\nEnter your choice: ")
 
+    
     if choice == "1":
-        amount = float(input("Enter income: ₹"))
 
-        if amount > 0:
-            income += amount
-            print("Income added successfully!")
-        else:
+        try:
+            amount = float(input("Enter income amount: "))
+
+            if amount <= 0:
+                print("Enter a positive amount.")
+            else:
+                income += amount
+                print("Income added successfully!")
+
+        except ValueError:
             print("Enter a valid amount.")
 
+    
     elif choice == "2":
-        category = input("Enter expense category: ")
-        amount = float(input("Enter expense amount: ₹"))
 
-        if amount > 0:
-            expenses.append([category, amount])
-            print("Expense added successfully!")
+        category = input("Enter expense category: ").strip()
 
-            total = sum(e[1] for e in expenses)
+        if not category:
+            print("Category cannot be empty.")
+            continue
 
-            if budget > 0 and total > budget:
-                print("Warning! Monthly budget exceeded.")
-        else:
+        try:
+            amount = float(input("Enter expense amount: "))
+
+            if amount <= 0:
+                print("Enter a positive amount.")
+            else:
+                expenses.append([category, amount])
+                print("Expense added successfully!")
+
+                total = 0
+                for expense in expenses:
+                    total += expense[1]
+
+                if budget > 0 and total > budget:
+                    print("Warning! Monthly budget exceeded.")
+
+        except ValueError:
             print("Enter a valid amount.")
 
+    
     elif choice == "3":
-        total_expenses = sum(e[1] for e in expenses)
-        balance = income - total_expenses
+
+        total_expense = 0
+
+        for expense in expenses:
+            total_expense += expense[1]
+
+        balance = income - total_expense
 
         print("\n===== BUDGET SUMMARY =====")
-        print("Total Income: ₹", income)
-        print("Total Expenses: ₹", total_expenses)
-        print("Remaining Balance: ₹", balance)
-        print("Monthly Budget: ₹", budget)
+        print("Total Income: Rs.", income)
+        print("Total Expenses: Rs.", total_expense)
+        print("Remaining Balance: Rs.", balance)
 
         if budget > 0:
-            print("Budget Remaining: ₹", budget - total_expenses)
+            remaining = budget - total_expense
+            print("Monthly Budget: Rs.", budget)
+            print("Budget Remaining: Rs.", remaining)
 
+            if remaining < 0:
+                print("Budget Exceeded!")
+            else:
+                print("You are within your budget.")
+        else:
+            print("Monthly budget is not set.")
+
+    
     elif choice == "4":
-        print("\n===== EXPENSE HISTORY =====")
 
-        if len(expenses) == 0:
+        if not expenses:
             print("No expenses found.")
         else:
+            print("\n===== EXPENSE HISTORY =====")
+
             for i, expense in enumerate(expenses, 1):
-                print(i, expense[0], "- ₹", expense[1])
+                print(i, expense[0], "- Rs.", expense[1])
 
+    
     elif choice == "5":
-        amount = float(input("Enter monthly budget: ₹"))
 
-        if amount > 0:
-            budget = amount
-            print("Monthly budget set successfully!")
-        else:
-            print("Enter a valid budget.")
+        try:
+            amount = float(input("Enter monthly budget: "))
 
+            if amount <= 0:
+                print("Budget must be positive.")
+            else:
+                budget = amount
+                print("Monthly budget set successfully!")
+
+        except ValueError:
+            print("Enter a valid amount.")
+
+    
     elif choice == "6":
-        if len(expenses) == 0:
+
+        if not expenses:
             print("No expenses to delete.")
         else:
             for i, expense in enumerate(expenses, 1):
-                print(i, expense[0], "- ₹", expense[1])
+                print(i, expense[0], "- Rs.", expense[1])
 
-            number = int(input("Enter expense number to delete: "))
+            try:
+                number = int(input("Enter expense number to delete: "))
 
-            if 1 <= number <= len(expenses):
-                removed = expenses.pop(number - 1)
-                print("Deleted:", removed[0])
-            else:
-                print("Invalid expense number.")
+                if 1 <= number <= len(expenses):
+                    expenses.pop(number - 1)
+                    print("Expense deleted successfully!")
+                else:
+                    print("Invalid expense number.")
 
+            except ValueError:
+                print("Enter a valid number.")
+
+    
     elif choice == "7":
-        category = input("Enter category to search: ")
+
+        category = input("Enter category to search: ").strip()
         found = False
 
         for expense in expenses:
             if expense[0].lower() == category.lower():
-                print(expense[0], "- ₹", expense[1])
+                print(expense[0], "- Rs.", expense[1])
                 found = True
 
         if not found:
-            print("No expenses found in this category.")
+            print("Category not found.")
 
+    
     elif choice == "8":
-        if len(expenses) == 0:
+
+        if not expenses:
             print("No expenses found.")
         else:
-            highest = max(expenses, key=lambda x: x[1])
-            print("Highest Expense:", highest[0], "- ₹", highest[1])
+            highest = expenses[0]
 
+            for expense in expenses:
+                if expense[1] > highest[1]:
+                    highest = expense
+
+            print("\n===== HIGHEST EXPENSE =====")
+            print("Category:", highest[0])
+            print("Amount: Rs.", highest[1])
+
+    
     elif choice == "9":
-        category = input("Enter category: ")
-        total = 0
 
-        for expense in expenses:
-            if expense[0].lower() == category.lower():
+        if not expenses:
+            print("No expenses found.")
+        else:
+            categories = {}
+
+            for expense in expenses:
+                category = expense[0].lower()
+
+                if category in categories:
+                    categories[category] += expense[1]
+                else:
+                    categories[category] = expense[1]
+
+            print("\n===== CATEGORY-WISE SPENDING =====")
+
+            for category, amount in categories.items():
+                print(category, "- Rs.", amount)
+
+    
+    elif choice == "10":
+
+        if not expenses:
+            print("No expenses to update.")
+        else:
+            for i, expense in enumerate(expenses, 1):
+                print(i, expense[0], "- Rs.", expense[1])
+
+            try:
+                number = int(input("Enter expense number to update: "))
+
+                if 1 <= number <= len(expenses):
+
+                    category = input("Enter new category: ").strip()
+
+                    if not category:
+                        print("Category cannot be empty.")
+                        continue
+
+                    amount = float(input("Enter new amount: "))
+
+                    if amount <= 0:
+                        print("Amount must be positive.")
+                    else:
+                        expenses[number - 1][0] = category
+                        expenses[number - 1][1] = amount
+                        print("Expense updated successfully!")
+
+                else:
+                    print("Invalid expense number.")
+
+            except ValueError:
+                print("Enter valid details.")
+
+    elif choice == "11":
+
+        if not expenses:
+            print("No expenses found.")
+        else:
+            lowest = expenses[0]
+
+            for expense in expenses:
+                if expense[1] < lowest[1]:
+                    lowest = expense
+
+            print("\n===== LOWEST EXPENSE =====")
+            print("Category:", lowest[0])
+            print("Amount: Rs.", lowest[1])
+    elif choice == "12":
+
+        if not expenses:
+            print("No expenses found.")
+        else:
+            total = 0
+
+            for expense in expenses:
                 total += expense[1]
 
-        print("Total spending on", category, "is ₹", total)
+            average = total / len(expenses)
 
-    elif choice == "10":
-        print("Thank you for using Budget Planner!")
+            print("Average Expense: Rs.", round(average, 2))
+
+    elif choice == "13":
+
+        print("Thank you for using Personal Budget Planner!")
         break
 
     else:
-        print("Invalid choice! Try again.")
+        print("Invalid choice! Please try again.")
