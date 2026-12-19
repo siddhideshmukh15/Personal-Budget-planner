@@ -15,7 +15,10 @@ while True:
     print("8. Show Highest Expense")
     print("9. Category-wise Spending")
     print("10. Update Expense")
-    print("11. Exit")
+    print("11.Lowest Expense")
+    print("12.Avrage Expense")
+    print("13.Count total Expnse")
+    print("14. Exit")
 
     choice = input("\nEnter your choice: ")
 
@@ -222,8 +225,38 @@ while True:
             except ValueError:
                 print("Enter valid details.")
 
-    
     elif choice == "11":
+
+        if not expenses:
+            print("No expenses found.")
+        else:
+            lowest = expenses[0]
+
+            for expense in expenses:
+                if expense[1] < lowest[1]:
+                    lowest = expense
+
+            print("\n===== LOWEST EXPENSE =====")
+            print("Category:", lowest[0])
+            print("Amount: Rs.", lowest[1])
+    elif choice == "12":
+
+        if not expenses:
+            print("No expenses found.")
+        else:
+            total = 0
+
+            for expense in expenses:
+                total += expense[1]
+
+            average = total / len(expenses)
+
+            print("Average Expense: Rs.", round(average, 2))
+
+    elif choice=="13":
+        print("Total expense records:",len(expenses))
+
+    elif choice == "14":
 
         print("Thank you for using Personal Budget Planner!")
         break
