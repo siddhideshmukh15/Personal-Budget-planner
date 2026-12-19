@@ -2,7 +2,7 @@ Personal Budget Planner
 
 Description
 
-A Python-based Personal Budget Planner that helps users manage income, record daily expenses, track monthly budgets, and analyze spending habits.
+A Python-based Personal Budget Planner that helps users manage income, record daily expenses, track monthly budgets, and analyze their spending habits.
 
 Features
 
@@ -17,7 +17,9 @@ Features
 9. Category-wise Spending – View total spending for each category.
 10. Update Expense – Modify an existing expense record.
 11. Show Lowest Expense – Find and display the lowest recorded expense.
-12. Average Expense – Calculate and display the average amount spent per expense.
+12. Average Expense – Calculate the average amount spent per expense.
+13. Count Total Expenses – Display the total number of recorded expense entries.
+14. Exit – Exit the Personal Budget Planner.
 
 Technologies Used
 
@@ -34,6 +36,7 @@ Concepts Learned
 - Exception handling
 - Searching and comparing data
 - Basic mathematical calculations
+- Working with lists and records
 
 Future Improvements
 
